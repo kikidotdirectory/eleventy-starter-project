@@ -1,0 +1,15 @@
+<ul class="post-list">
+	{%- for post in collections.post | reverse -%}
+	{% if not post.data.draft %}
+	<li>
+		<a href="/writings/{{post.data.title | slugify}}">
+			{{ post.data.title }}
+		</a>
+	</li>
+	{% endif %}
+	{%- endfor -%}
+</ul>
+
+{% css "local" %}
+{% include "css/post-list.css" %}
+{% endcss %}

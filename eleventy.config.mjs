@@ -11,7 +11,7 @@
 import {
 	getAllPosts,
 } from "./src/_config/collections.js";
-// import events from "./src/_config/events.js";
+import events from "./src/_config/events.js";
 import filters from "./src/_config/filters.js";
 import plugins from "./src/_config/plugins.js";
 // import shortcodes from "./src/_config/shortcodes.js";
@@ -19,7 +19,7 @@ import plugins from "./src/_config/plugins.js";
 export default async function (eleventyConfig) {
 	// before anything, build css from design tokens
 	eleventyConfig.on('eleventy.before', async () => {
-		// await events.buildAllCss();
+		await events.buildAllCss();
 		// await events.buildAllJs();
 	});
 
@@ -46,7 +46,6 @@ export default async function (eleventyConfig) {
 
 	// custom filters
 	eleventyConfig.addFilter("toMedDate", filters.toMedDate);
-	eleventyConfig.addFilter('markdownFormat', filters.markdownFormat);
 
 	// passthrough
 	eleventyConfig.addPassthroughCopy({
